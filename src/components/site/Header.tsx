@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { LINKEDIN_URL } from "./content";
+import { LINKEDIN_URL, PAID_PROGRAM_DETAILS_URL } from "./content";
 
 const NAV = [
   { label: "About", href: "#about" },
@@ -55,6 +55,14 @@ export function Header() {
           <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className="btn-base btn-cyan">
             Connect on LinkedIn
           </a>
+          <a
+            href={PAID_PROGRAM_DETAILS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-base btn-outline-soft"
+          >
+            Paid Program details
+          </a>
         </nav>
 
         <button
@@ -87,6 +95,14 @@ export function Header() {
               className="btn-base btn-cyan mt-2"
             >
               Connect on LinkedIn
+            </a>
+            <a
+              href={PAID_PROGRAM_DETAILS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-base btn-outline-soft mt-2"
+            >
+              Paid Program details
             </a>
           </nav>
         </div>
