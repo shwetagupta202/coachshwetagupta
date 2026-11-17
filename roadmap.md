@@ -1,4 +1,5 @@
 # Requested updates
+- [x] Add an `/enrol` page with India, UAE, and other-country payment choices and add an enrol button near the homepage bottom.
 - [x] Replace remaining 170+ with 270+.
 - [x] Label chatbot Ask Shweta and add direct WhatsApp chat.
 - [x] Save validated, rate-limited contact submissions and remove placeholder notice.

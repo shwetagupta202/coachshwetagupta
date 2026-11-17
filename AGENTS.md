@@ -11,3 +11,4 @@
 
 - Public contact submissions use a validated TanStack server function and a service-role-only atomic database RPC for rate limiting and storage, so visitors cannot access submitted messages.
 - Contact validation is shared between browser and server to keep field limits consistent.
+- Keep location-based enrolment on its own `/enrol` route; store hosted checkout destinations in editable site content so payment options stay easy to maintain.

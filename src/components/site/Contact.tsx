@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Youtube } from "lucide-react";
 import { toast } from "sonner";
 import { useServerFn } from "@tanstack/react-start";
+import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { contactSchema } from "@/lib/contact-schema";
 import { submitContact } from "@/lib/contact.functions";
@@ -198,23 +199,28 @@ export function Footer() {
             AI Agents Coach · Product Leader · Author · Speaker
           </p>
         </div>
-        <div className="flex items-center gap-5 text-sm text-muted-foreground">
-          {[
-            { href: YOUTUBE_URL, label: "YouTube" },
-            { href: INSTAGRAM_URL, label: "Instagram" },
-            { href: LINKEDIN_URL, label: "LinkedIn" },
-            { href: FACEBOOK_URL, label: "Facebook" },
-          ].map(({ href, label }) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noreferrer"
-              className="transition-colors hover:text-primary"
-            >
-              {label}
-            </a>
-          ))}
+        <div className="flex flex-wrap items-center gap-5">
+          <div className="flex items-center gap-5 text-sm text-muted-foreground">
+            {[
+              { href: YOUTUBE_URL, label: "YouTube" },
+              { href: INSTAGRAM_URL, label: "Instagram" },
+              { href: LINKEDIN_URL, label: "LinkedIn" },
+              { href: FACEBOOK_URL, label: "Facebook" },
+            ].map(({ href, label }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                className="transition-colors hover:text-primary"
+              >
+                {label}
+              </a>
+            ))}
+          </div>
+          <Link to="/enrol" className="btn-base btn-gold">
+            Enrol to Paid Program
+          </Link>
         </div>
         <p className="text-xs text-muted-foreground">
           © {new Date().getFullYear()} Shweta Gupta. All rights reserved.

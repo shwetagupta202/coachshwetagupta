@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as EnrolRouteImport } from './routes/enrol'
 import { Route as ApiChatbotRouteImport } from './routes/api/chatbot'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnrolRoute = EnrolRouteImport.update({
+  id: '/enrol',
+  path: '/enrol',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiChatbotRoute = ApiChatbotRouteImport.update({
@@ -25,27 +31,31 @@ const ApiChatbotRoute = ApiChatbotRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/enrol': typeof EnrolRoute
   '/api/chatbot': typeof ApiChatbotRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/enrol': typeof EnrolRoute
   '/api/chatbot': typeof ApiChatbotRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/enrol': typeof EnrolRoute
   '/api/chatbot': typeof ApiChatbotRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/chatbot'
+  fullPaths: '/' | '/enrol' | '/api/chatbot'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/chatbot'
-  id: '__root__' | '/' | '/api/chatbot'
+  to: '/' | '/enrol' | '/api/chatbot'
+  id: '__root__' | '/' | '/enrol' | '/api/chatbot'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  EnrolRoute: typeof EnrolRoute
   ApiChatbotRoute: typeof ApiChatbotRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/enrol': {
+      id: '/enrol'
+      path: '/enrol'
+      fullPath: '/enrol'
+      preLoaderRoute: typeof EnrolRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/chatbot': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  EnrolRoute: EnrolRoute,
   ApiChatbotRoute: ApiChatbotRoute,
 }
 export const routeTree = rootRouteImport
