@@ -3,7 +3,7 @@ import { ENROL_PAYMENT_URLS } from "../src/components/site/content.ts";
 
 describe("paid program enrolment payment links", () => {
   it("uses the India payment page", () => {
-    expect(ENROL_PAYMENT_URLS.india).toBe("https://imjo.in/VTZASS");
+    expect(ENROL_PAYMENT_URLS.india).toBe("https://pages.razorpay.com/indiaemi");
   });
 
   it("uses the UAE payment page", () => {

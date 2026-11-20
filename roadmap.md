@@ -1,5 +1,5 @@
 # Requested updates
-- [x] Replace India enrolment payment destination with https://imjo.in/VTZASS and verify the redirect selection.
+- [x] Replace India enrolment payment destination with https://pages.razorpay.com/indiaemi and verify the redirect selection.
 - [x] Add an `/enrol` page with India, UAE, and other-country payment choices and add an enrol button near the homepage bottom.
 - [x] Replace remaining 170+ with 270+.
 - [x] Label chatbot Ask Shweta and add direct WhatsApp chat.
