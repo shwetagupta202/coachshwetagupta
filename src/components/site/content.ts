@@ -14,7 +14,7 @@ export const WHATSAPP_URL = "https://wa.me/917738633354";
 export const WORKSHOPS_URL = "https://ai.coachshwetagupta.com/";
 export const PAID_PROGRAM_DETAILS_URL = "https://ai.coachshwetagupta.com/programdetails";
 export const ENROL_PAYMENT_URLS = {
-  india: "https://pages.razorpay.com/indiaemi",
+  india: "https://imjo.in/VTZASS",
   uae: "https://rzp.io/rzp/W5j1yNc",
   other: "https://rzp.io/rzp/N9ncJgm",
 } as const;
