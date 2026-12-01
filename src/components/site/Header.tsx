@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { useLocation } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 import { LINKEDIN_URL, PAID_PROGRAM_DETAILS_URL } from "./content";
 
@@ -8,12 +9,14 @@ const NAV = [
   { label: "Experience", href: "#experience" },
   { label: "Books", href: "#books" },
   { label: "Workshops", href: "#workshops" },
+  { label: "Podcasts", href: "/podcasts" },
   { label: "Contact", href: "#contact" },
 ];
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = useLocation({ select: (location) => location.pathname });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -29,8 +32,8 @@ export function Header() {
         scrolled ? "border-b border-border bg-background/85 backdrop-blur-xl" : "bg-transparent",
       )}
     >
-      <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-4 md:flex md:justify-between">
-        <a href="#top" className="flex min-w-0 items-center gap-3">
+      <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-4 xl:flex xl:justify-between">
+        <a href={pathname === "/" ? "#top" : "/"} className="flex min-w-0 items-center gap-3">
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-primary font-display text-sm font-bold text-primary-foreground">
             SG
           </span>
@@ -42,16 +45,19 @@ export function Header() {
           </span>
         </a>
 
-        <nav className="hidden items-center gap-7 md:flex">
-          {NAV.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="text-sm text-muted-foreground transition-colors hover:text-primary"
-            >
-              {item.label}
-            </a>
-          ))}
+        <nav className="hidden items-center gap-7 xl:flex">
+          {NAV.map((item) => {
+            const href = item.href.startsWith("#") && pathname !== "/" ? `/${item.href}` : item.href;
+            return (
+              <a
+                key={item.href}
+                href={href}
+                className="text-sm text-muted-foreground transition-colors hover:text-primary"
+              >
+                {item.label}
+              </a>
+            );
+          })}
           <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className="btn-base btn-cyan">
             Connect on LinkedIn
           </a>
@@ -69,25 +75,28 @@ export function Header() {
           type="button"
           aria-label="Toggle navigation"
           onClick={() => setOpen((v) => !v)}
-          className="pill md:hidden"
+          className="pill xl:hidden"
         >
           {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
         </button>
       </div>
 
       {open ? (
-        <div className="border-t border-border bg-background/95 px-5 py-4 backdrop-blur-xl md:hidden">
+        <div className="border-t border-border bg-background/95 px-5 py-4 backdrop-blur-xl xl:hidden">
           <nav className="flex flex-col gap-3">
-            {NAV.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="text-sm text-muted-foreground transition-colors hover:text-primary"
-              >
-                {item.label}
-              </a>
-            ))}
+            {NAV.map((item) => {
+              const href = item.href.startsWith("#") && pathname !== "/" ? `/${item.href}` : item.href;
+              return (
+                <a
+                  key={item.href}
+                  href={href}
+                  onClick={() => setOpen(false)}
+                  className="text-sm text-muted-foreground transition-colors hover:text-primary"
+                >
+                  {item.label}
+                </a>
+              );
+            })}
             <a
               href={LINKEDIN_URL}
               target="_blank"

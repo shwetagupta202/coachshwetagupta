@@ -147,3 +147,21 @@ export const VIDEO_EMBEDS = [
     title: "Video testimonial · Instagram",
   },
 ];
+
+export const PODCASTS = [
+  {
+    title: "Podcast episode 1",
+    video: "https://www.youtube.com/embed/5HjbU4gWrHM",
+    link: "https://www.youtube.com/watch?v=5HjbU4gWrHM&list=PLYbG5U_XHAp4",
+  },
+  {
+    title: "Podcast episode 2",
+    video: "https://www.youtube.com/embed/YYmS9DN6rO8",
+    link: "https://www.youtube.com/watch?v=YYmS9DN6rO8&list=PLYbG5U_XHAp4&index=2",
+  },
+  {
+    title: "Podcast episode 3",
+    video: "https://www.youtube.com/embed/GOBwyYAEfqo",
+    link: "https://www.youtube.com/watch?v=GOBwyYAEfqo&list=PLYbG5U_XHAp4&index=3",
+  },
+];
