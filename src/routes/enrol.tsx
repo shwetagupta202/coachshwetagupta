@@ -1,13 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
-import { useState } from "react";
+import { MessageCircle } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { ENROL_PAYMENT_URLS } from "@/components/site/content";
+import { WHATSAPP_URL } from "@/components/site/content";
 
 const title = "Enrol in the Paid Program | Shweta Gupta";
 const description =
-  "Choose your current location to continue to the paid program enrolment payment page.";
+  "Message Shweta Gupta on WhatsApp to ask about joining the paid program.";
 
 export const Route = createFileRoute("/enrol")({
   head: () => ({
@@ -23,16 +22,7 @@ export const Route = createFileRoute("/enrol")({
   component: EnrolPage,
 });
 
-type EnrolLocation = keyof typeof ENROL_PAYMENT_URLS;
-
 function EnrolPage() {
-  const [location, setLocation] = useState<EnrolLocation | "">("");
-
-  const continueToPayment = () => {
-    if (!location) return;
-    window.location.assign(ENROL_PAYMENT_URLS[location]);
-  };
-
   return (
     <main className="flex min-h-screen flex-col bg-background">
       <header className="border-b border-border">
@@ -50,39 +40,15 @@ function EnrolPage() {
         <p className="eyebrow">Paid Program</p>
         <h1 className="mt-4 text-4xl font-bold">Enrol to Paid Program</h1>
         <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">
-          Select your current location to continue to the right payment page.
+          Message me on WhatsApp to ask about joining the paid program.
         </p>
 
-        <div className="mt-10 max-w-md">
-          <label htmlFor="current-location" className="mb-3 block text-sm font-medium">
-            Current Location
-          </label>
-          <select
-            id="current-location"
-            value={location}
-            onChange={(event) => {
-              const value = event.target.value;
-              if (value === "india" || value === "uae" || value === "other") {
-                setLocation(value);
-              } else {
-                setLocation("");
-              }
-            }}
-            className="flex h-12 w-full cursor-pointer items-center justify-between rounded-lg border border-input bg-surface px-4 text-sm text-foreground outline-none focus-visible:ring-1 focus-visible:ring-ring"
-          >
-            <option value="">Choose your location</option>
-            <option value="india">India</option>
-            <option value="uae">UAE</option>
-            <option value="other">US or any other country</option>
-          </select>
-          <Button
-            type="button"
-            disabled={!location}
-            onClick={continueToPayment}
-            className="btn-base btn-cyan mt-6 w-full"
-          >
-            Continue to Payment
-            <ArrowRight aria-hidden="true" />
+        <div className="mt-10">
+          <Button asChild className="btn-base btn-cyan">
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              Chat on WhatsApp
+              <MessageCircle aria-hidden="true" />
+            </a>
           </Button>
         </div>
       </section>

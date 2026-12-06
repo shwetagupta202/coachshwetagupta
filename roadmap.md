@@ -1,6 +1,5 @@
 # Requested updates
-- [x] Replace India enrolment payment destination with https://pages.razorpay.com/indiaemi and verify the redirect selection.
-- [x] Add an `/enrol` page with India, UAE, and other-country payment choices and add an enrol button near the homepage bottom.
+- [x] Keep `/enrol` as a dedicated page and direct paid-program enquiries to WhatsApp instead of showing country payment options.
 - [x] Add a Podcasts top-navigation link and a dedicated page for the three supplied YouTube episodes.
 - [x] Replace remaining 170+ with 270+.
 - [x] Label chatbot Ask Shweta and add direct WhatsApp chat.
